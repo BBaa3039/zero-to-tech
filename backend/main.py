@@ -1,7 +1,10 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
- #----------------------
+from pypinyin import lazy_pinyin, Style
+from snownlp import SnowNLP
+
+#----------------------
 app = FastAPI()
 #----------------中间件__allow_origins 就是控制 Access-Control-Allow-Origin 这行响应头的开关。把前端地址 http://localhost:3000 填进去，后端就认这个来源
 app.add_middleware(
@@ -33,13 +36,23 @@ class AnalyzeRequest(BaseModel):
 def get_profile():
     return profile
 # -------------------------------------
+def score_label(score):
+    if score >= 0.6:
+        return "偏积极"
+    elif score <= 0.4:
+        return "偏消极"
+    else:
+        return "中性"
+
 @app.post("/api/analyze")
 def analyze(req: AnalyzeRequest):
+    text = req.text
+    score = round(SnowNLP(text).sentiments, 2)
     return {
         "text": req.text,
         "score": 0.5,
-        "label": "偏平静",
-        "pinyin": "（模块 6 再说）",
+        "label": score_label(score),
+        "pinyin": " ".join(lazy_pinyin(text, style=Style.TONE)),
     }
 
 
