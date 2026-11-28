@@ -5,25 +5,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from pypinyin import lazy_pinyin, Style
 from snownlp import SnowNLP
 
-import json
 from datetime import datetime, timezone
-#---------------------------------
-HISTORY_FILE = "history.json"
- 
-def load_history():   
-    try:
-        with open(HISTORY_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)  #**把文件里的 JSON 文本 → 转成 Python 对象（列表 / 字典）**
-    except FileNotFoundError:
-        return []
- 
-def save_record(record):
-    records = load_history()
-    records.append(record)
-    with open(HISTORY_FILE, "w", encoding="utf-8") as f:
-        json.dump(records, f, ensure_ascii=False, indent=2)#Python 对象 → 写入 JSON 文本到文件
 
+from storage import save_record, get_history, init_db
 
+#----------------------
+init_db()    #启动时建表
 #----------------------
 app = FastAPI()
 #----------------中间件__allow_origins 就是控制 Access-Control-Allow-Origin 这行响应头的开关。把前端地址 http://localhost:3000 填进去，后端就认这个来源
@@ -81,9 +68,7 @@ def analyze(req: AnalyzeRequest):
     #--------------
 @app.get("/api/history")
 def history():
-    records = load_history()   # 读出文件里的全部记录
-    records.reverse()          # 倒过来：新的排前面
-    return records[:10]        # 切一刀：只留最近 10 条
+    return get_history(10)
 
 
 
