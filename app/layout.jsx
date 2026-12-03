@@ -14,6 +14,9 @@ import "../css/nav.css";
 import "../css/cards.css";
 import "../css/lab.css";
 import "../css/responsive.css";
+//-------------------------------
+import Script from "next/script";
+
 
 export const metadata = {
   title: "zero to tech",
@@ -24,6 +27,22 @@ export default function RootLayout({ children }) {
   return (
     <html lang="zh-CN">
       <body>
+       {/* 百度统计 正确写法 */}
+        <Script
+          id="baidu-tongji"
+          dangerouslySetInnerHTML={{
+            __html: `
+              var _hmt = _hmt || [];
+              (function() {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?68cb31aeb7b18e6fe9ded51304b3dd5b";
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+              })();
+            `,
+          }}
+        />
+
         <div className="app-shell">
           <div className="page-shell">
             <main className="page-content">{children}</main>
