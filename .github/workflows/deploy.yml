@@ -59,7 +59,7 @@ jobs:
           server: ${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}
         run: |
           ssh "$server" bash -se -- "$GITHUB_SHA" <<'UBUNTU'
-            cd ~/zero-to-tech
+            cd /home/ubuntu/zero-to-tech
             commit=$1
             git fetch origin main
             if [ "$(git rev-parse FETCH_HEAD)" != "$commit" ]; then
