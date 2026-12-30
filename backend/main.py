@@ -46,7 +46,7 @@ def get_session_id(request: Request, response: Response) -> str:
 
  #--------------------------
 profile = {
-    "heroTitle": "关于我~（来自后端）",  
+    "heroTitle": "关于我（来自后端）",  
     "heroSubtitle": "项目，创意，灵感，心得，我的作品",
     "featuredWork": {
         "kicker": "作品",
